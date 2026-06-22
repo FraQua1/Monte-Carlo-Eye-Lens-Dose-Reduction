@@ -1,0 +1,2 @@
+penEasy.exe < namefile.in > penEasy.out 2> zz.err 
+

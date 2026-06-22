@@ -1,0 +1,60 @@
+set terminal pngcairo size 1600,1000
+set output "Case0plotsummary.png"
+
+set datafile commentschars "#"
+
+f = 1.0e-3   # eV -> keV
+
+set multiplot layout 1,2 title "Case 0 - Summary plots"
+
+# --------------------------------------------------
+# Left panel: Energy deposition
+# --------------------------------------------------
+set title "Energy deposition by material"
+set xlabel "Material"
+set ylabel "Energy deposited (keV / history)"
+
+set style data histograms
+set style histogram errorbars gap 2 lw 2
+set style fill solid 0.85 border -1
+set boxwidth 0.7
+
+set grid ytics
+set key off
+set border 3
+set xtics ("Crystalline lens" 1, "Retina" 2, "Eye" 3)
+
+plot "tallyEnergyDeposition.dat" using ($2*f):($3*f):xtic(1) \
+     with histogram
+
+# --------------------------------------------------
+# Right panel: Depth-dose
+# --------------------------------------------------
+unset style
+set title "Depth-dose distribution along x"
+set xlabel "x (cm)"
+set ylabel "Dose (keV·cm^2/g per history)"
+
+set xrange [-0.5:3.0]
+set grid
+set key top left
+set border 3
+
+set arrow 1 from 0.0, graph 0 to 0.0, graph 1 nohead dt 2 lw 1
+set arrow 2 from 0.2, graph 0 to 0.2, graph 1 nohead dt 3 lw 1
+set arrow 3 from 1.0, graph 0 to 1.0, graph 1 nohead dt 3 lw 1
+set arrow 4 from 1.9, graph 0 to 1.9, graph 1 nohead dt 3 lw 1
+set arrow 5 from 2.5, graph 0 to 2.5, graph 1 nohead dt 3 lw 1
+
+set label 1 "Eye front" at 0.02, graph 0.92
+set label 2 "Lens" at 0.45, graph 0.85
+set label 3 "Retina" at 2.05, graph 0.78
+set label 4 "Eye back" at 2.52, graph 0.92
+
+plot "tallySpatialDoseDistrib-1D.dat" using 3:($4*f):($5*f) \
+     with yerrorbars lw 1.2 pt 7 ps 0.4 title "Dose ± 2σ", \
+     "" using 2:($4*f) \
+     with steps lw 2 title "Dose profile"
+
+unset multiplot
+set output

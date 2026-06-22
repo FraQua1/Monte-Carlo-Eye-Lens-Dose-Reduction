@@ -1,0 +1,636 @@
+>>>> This is penEasy v.2024-03-13 >>>>>>>>>>>>>>>>>>>>>>>>>>
+Using packages:
+  PENELOPE v.2018
+  PENNUC v.2018
+ 
+Program started on  9 May 2026  23:38:18                                                                               
+ 
+Opening aux error file: penelope_aux.err
+ 
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION CONFIG v.2013-03-18]
+No. of histories requested: 
+ 5.00000E+07
+Allotted time (s):
+-1.00000E+30
+Update interval:
+ 1.00000E+02
+Random seeds:
+ 1 1
+Interval between dumps:
+ 1.80000E+03
+>>>> Config initialization finished >>>>
+  
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION SOURCE BOX ISOTROPIC GAUSS SPECTRUM v.2014-12-21]
+Memory used by static arrays (MB):
+  7.68000E-01
+Source particle type:
+ 1
+Photon polarization physics:
+  not activated
+Stokes parameters not used.
+Coordinates of box center (cm):
+ -1.00000E+02  0.00000E+00  0.00000E+00
+Box sides (cm):
+  0.00000E+00  0.00000E+00  0.00000E+00
+FWHMs of x and y distribs. (cm):
+  0.00000E+00  0.00000E+00
+Euler angles for box rotation (deg):
+  0.00000E+00  0.00000E+00  0.00000E+00
+Translation of box center (cm):
+  0.00000E+00  0.00000E+00  0.00000E+00
+Source material:
+ 0
+Direction vector (u,v,w):
+  1.00000E+00  0.00000E+00  0.00000E+00
+Polar angle interval, [theta0,theta1](deg):
+  0.00000E+00  1.62000E+00
+Azimuthal angle interval, phi0 and Dphi (deg):
+  0.00000E+00  3.60000E+02
+Apply to direction same rotation used for box position?
+ Yes
+Reading energy spectrum from config file.
+  Energy(eV)  Relat.Probability   Bin#
+  5.00000E+06  1.00000E+00 1
+  5.00000E+06 -1.00000E+00 2
+No. of bins read:
+ 1
+Sum of relative probabilities before normalization:
+  1.00000E+00
+FWHM of Gaussian energy distrib. (eV):
+  0.00000E+00
+>>>> BIGS source initialization finished >>>>
+ 
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION SOURCE PHASE SPACE FILE v.2009-06-15]
+>>>> Source Phase Space File is OFF >>>>
+ 
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION EMF v.2024-02-04]
+Electric field (V/cm):
+  0.00000E+00  0.00000E+00  0.00000E+00
+Magnetic field (G):
+  0.00000E+00  0.00000E+00  0.00000E+00
+EMFs inactive
+>>>> EMF initialization finished >>>>
+ 
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION PENGEOM+PENVOX v.2009-06-15]
+ 
+>>>> Initializing quadric geometry >>>>
+Opening quadric geometry file:
+ CaseLead5.geo                                                                   
+Now calling PENGEOM...
+ 
+<<<< EYE LENS DOSE REDUCTION WITH PROTECTIVE EYEWEAR >>>>               
+                                                                        
+<<<< CASE: Lead Glass (thickness = 5 mm) >>>>                           
+                                                                        
+Short description:                                                      
+ The proposed project uses a simplified eye phantom to study the dose   
+    delivered to the crystalline lens under external irradiation. The ey
+    is modelled using simple quadric surfaces, while the lens and retina
+    are defined as separate scoring regions. A protective slab is placed
+    in front of the eye to represent protective eyewear.                
+                                                                        
+    The project compares the absorbed dose in the eye lens with and with
+    protection, and studies the influence of shield thickness, material,
+    and incident radiation energy. Although the model is geometrically  
+    simple, it represents a realistic radiation protection problem.     
+                                                                        
+Comments:                                                               
+    SURFACE (   1)   large sphere: simplified eye phantom               
+    SURFACE (   2)   small sphere: crystalline lens                     
+    SURFACE (   3)   small sphere: retina                               
+    SURFACE (   4)   front plane of protective slab                     
+    SURFACE (   5)   back plane of protective slab                      
+    SURFACE (   6)   lateral limits of protective slab in + y           
+    SURFACE (   7)   lateral limits of protective slab in - y           
+    SURFACE (   8)   lateral limits of protective slab in + z           
+    SURFACE (   9)   lateral limits of protective slab in - z           
+                                                                        
+    BODY    (   1)   crystalline lens                                   
+    BODY    (   2)   retina                                             
+    BODY    (   3)   remaining eye phantom                              
+    BODY    (   4)   protective eyewear slab                            
+                                                                        
+Authors:                                                                
+    Riccardo Fasano                                                     
+    Francesco Qualizza                                                  
+                                                                        
+Sketch:                                                                 
+                                                                        
+   The beam travels along the positive x direction.                     
+   The source is placed in front of the eye, at negative x.             
+   The anterior side of the eye faces the incoming beam.                
+                                                                        
+   The eye front surface is located at x = 0 cm.                        
+   The eye center is located at x = 1.25 cm.                            
+   The eye radius is 1.25 cm.                                           
+                                                                        
+                                                                        
+Geometry summary:                                                       
+                                                        +x              
+    source           anterior         posterior          ->             
+    *  -->           pole             pole                              
+                       |                 |                              
+                       v                 v                              
+                    .--+-----------------+--.                           
+                   /                         \                          
+                  |     .---.        .---.    |                         
+                  |    | C/L |      | RET |   |                         
+                  |     '---'        '---'    |                         
+                   \                         /                          
+                    '-----------------------'                           
+                       |        |        |                              
+                     x=0    x=1.25   x=2.5                              
+                                                                        
+Suggested dimensions:                                                   
+                                                                        
+   Source position:                                                     
+       x = -100 cm                                                      
+                                                                        
+   Protective slab:                                                     
+       back face fixed at x = -0.30 cm                                  
+       front face variable:                                             
+           x = -0.40 cm  -> thickness = 0.10 cm = 1 mm                  
+           x = -0.50 cm  -> thickness = 0.20 cm = 2 mm                  
+           x = -0.80 cm  -> thickness = 0.50 cm = 5 mm                  
+       lateral limits:                                                  
+           y = +/- 2 cm                                                 
+           z = +/- 2 cm                                                 
+                                                                        
+   Eye phantom:                                                         
+       center at x = 1.25 cm                                            
+       radius = 1.25 cm                                                 
+       material 3                                                       
+                                                                        
+   Crystalline lens:                                                    
+       center at x = 0.40 cm                                            
+       radius = 0.40 cm                                                 
+       material 1                                                       
+                                                                        
+   Posterior retinal scoring volume:                                    
+       center at x = 2.20 cm                                            
+       radius = 0.30 cm                                                 
+       material 2                                                       
+                                                                        
+NOTE PENGEOM:                                                           
+    - La forma ridotta della sfera ha INDICES = (1,1,1,0,-1)            
+      cioe' x^2+y^2+z^2-1 = 0 (sfera unitaria).                         
+    - X-SCALE, Y-SCALE, Z-SCALE = raggio (in cm).                       
+    - X-SHIFT = posizione del centro (in cm) lungo l'asse del fascio.   
+    - SIDE POINTER = -1 significa "lato interno" della superficie.      
+    - Listando un body senza side pointer dentro la definizione di un   
+      altro body, PENGEOM sottrae il primo dal secondo.                 
+                                                                        
+>>>> END OF HEADER >>>>                                                 
+(Tutto il testo qui sopra e' ignorato da PENELOPE; la geometria         
+inizia alla prima riga di zeri.)                                        
+                                                                        
+0000000000000000000000000000000000000000000000000000000000000000
+SURFACE (   1)   Sfera occhio  -  centro x=1.25 cm, R=1.25 cm        
+INDICES=( 1, 1, 1, 0,-1)
+X-SCALE=( 1.250000000000000E+00,   0)       
+Y-SCALE=( 1.250000000000000E+00,   0)       
+Z-SCALE=( 1.250000000000000E+00,   0)       
+X-SHIFT=( 1.250000000000000E+00,   0)       
+0000000000000000000000000000000000000000000000000000000000000000
+SURFACE (   2)   Sfera cristallino  -  centro x=0.40 cm, R=0.40 cm   
+INDICES=( 1, 1, 1, 0,-1)
+X-SCALE=( 4.000000000000000E-01,   0)       
+Y-SCALE=( 4.000000000000000E-01,   0)       
+Z-SCALE=( 4.000000000000000E-01,   0)       
+X-SHIFT=( 4.000000000000000E-01,   0)       
+0000000000000000000000000000000000000000000000000000000000000000
+SURFACE (   3)   Sfera retina  -  centro x=2.20 cm, R=0.30 cm        
+INDICES=( 1, 1, 1, 0,-1)
+X-SCALE=( 3.000000000000000E-01,   0)       
+Y-SCALE=( 3.000000000000000E-01,   0)       
+Z-SCALE=( 3.000000000000000E-01,   0)       
+X-SHIFT=( 2.200000000000000E+00,   0)       
+0000000000000000000000000000000000000000000000000000000000000000
+SURFACE (   4)   front plane of protective slab (x = -0.80 cm) (thick
+INDICES=( 0, 0, 0, 0, 0)
+    AXX=( 0.000000000000000E+00,   0)       
+    AXY=( 0.000000000000000E+00,   0)       
+    AXZ=( 0.000000000000000E+00,   0)       
+    AYY=( 0.000000000000000E+00,   0)       
+    AYZ=( 0.000000000000000E+00,   0)       
+    AZZ=( 0.000000000000000E+00,   0)       
+     AX=( 1.000000000000000E+00,   0)       
+     AY=( 0.000000000000000E+00,   0)       
+     AZ=( 0.000000000000000E+00,   0)       
+     A0=( 8.000000000000000E-01,   0)       
+0000000000000000000000000000000000000000000000000000000000000000
+SURFACE (   5)   back plane of protective slab (x = -0.30 cm) (thickn
+INDICES=( 0, 0, 0, 0, 0)
+    AXX=( 0.000000000000000E+00,   0)       
+    AXY=( 0.000000000000000E+00,   0)       
+    AXZ=( 0.000000000000000E+00,   0)       
+    AYY=( 0.000000000000000E+00,   0)       
+    AYZ=( 0.000000000000000E+00,   0)       
+    AZZ=( 0.000000000000000E+00,   0)       
+     AX=( 1.000000000000000E+00,   0)       
+     AY=( 0.000000000000000E+00,   0)       
+     AZ=( 0.000000000000000E+00,   0)       
+     A0=( 3.000000000000000E-01,   0)       
+0000000000000000000000000000000000000000000000000000000000000000
+SURFACE (   6)   lateral limits of protective slab in + y = +2.0 cm  
+INDICES=( 0, 0, 0, 0, 0)
+    AXX=( 0.000000000000000E+00,   0)       
+    AXY=( 0.000000000000000E+00,   0)       
+    AXZ=( 0.000000000000000E+00,   0)       
+    AYY=( 0.000000000000000E+00,   0)       
+    AYZ=( 0.000000000000000E+00,   0)       
+    AZZ=( 0.000000000000000E+00,   0)       
+     AX=( 0.000000000000000E+00,   0)       
+     AY=( 1.000000000000000E+00,   0)       
+     AZ=( 0.000000000000000E+00,   0)       
+     A0=(-2.000000000000000E+00,   0)       
+0000000000000000000000000000000000000000000000000000000000000000
+SURFACE (   7)   lateral limits of protective slab in - y = -2.0 cm  
+INDICES=( 0, 0, 0, 0, 0)
+    AXX=( 0.000000000000000E+00,   0)       
+    AXY=( 0.000000000000000E+00,   0)       
+    AXZ=( 0.000000000000000E+00,   0)       
+    AYY=( 0.000000000000000E+00,   0)       
+    AYZ=( 0.000000000000000E+00,   0)       
+    AZZ=( 0.000000000000000E+00,   0)       
+     AX=( 0.000000000000000E+00,   0)       
+     AY=( 1.000000000000000E+00,   0)       
+     AZ=( 0.000000000000000E+00,   0)       
+     A0=( 2.000000000000000E+00,   0)       
+0000000000000000000000000000000000000000000000000000000000000000
+SURFACE (   8)   lateral limits of protective slab in + z = +2.0 cm  
+INDICES=( 0, 0, 0, 0, 0)
+    AXX=( 0.000000000000000E+00,   0)       
+    AXY=( 0.000000000000000E+00,   0)       
+    AXZ=( 0.000000000000000E+00,   0)       
+    AYY=( 0.000000000000000E+00,   0)       
+    AYZ=( 0.000000000000000E+00,   0)       
+    AZZ=( 0.000000000000000E+00,   0)       
+     AX=( 0.000000000000000E+00,   0)       
+     AY=( 0.000000000000000E+00,   0)       
+     AZ=( 1.000000000000000E+00,   0)       
+     A0=(-2.000000000000000E+00,   0)       
+0000000000000000000000000000000000000000000000000000000000000000
+SURFACE (   9)   lateral limits of protective slab in - z = -2.0 cm  
+INDICES=( 0, 0, 0, 0, 0)
+    AXX=( 0.000000000000000E+00,   0)       
+    AXY=( 0.000000000000000E+00,   0)       
+    AXZ=( 0.000000000000000E+00,   0)       
+    AYY=( 0.000000000000000E+00,   0)       
+    AYZ=( 0.000000000000000E+00,   0)       
+    AZZ=( 0.000000000000000E+00,   0)       
+     AX=( 0.000000000000000E+00,   0)       
+     AY=( 0.000000000000000E+00,   0)       
+     AZ=( 1.000000000000000E+00,   0)       
+     A0=( 2.000000000000000E+00,   0)       
+0000000000000000000000000000000000000000000000000000000000000000
+BODY    (   1)   Cristallino (Eye Lens - 156)                        
+MATERIAL(   1)
+SURFACE (   2), SIDE POINTER=(-1)
+0000000000000000000000000000000000000000000000000000000000000000
+BODY    (   2)   Retina (Soft Tissue - 262)                          
+MATERIAL(   2)
+SURFACE (   3), SIDE POINTER=(-1)
+0000000000000000000000000000000000000000000000000000000000000000
+BODY    (   3)   Resto occhio (Water) = sfera occhio - cristallino - 
+MATERIAL(   3)
+SURFACE (   1), SIDE POINTER=(-1)
+BODY    (   1)
+BODY    (   2)
+0000000000000000000000000000000000000000000000000000000000000000
+BODY    (   4)   Lens                                                
+MATERIAL(   4)
+SURFACE (   4), SIDE POINTER=( 1)
+SURFACE (   5), SIDE POINTER=(-1)
+SURFACE (   6), SIDE POINTER=(-1)
+SURFACE (   7), SIDE POINTER=( 1)
+SURFACE (   8), SIDE POINTER=(-1)
+SURFACE (   9), SIDE POINTER=( 1)
+0000000000000000000000000000000000000000000000000000000000000000
+END      0000000000000000000000000000000000000000000000000000000
+
+
+
+*****************************************
+****     PENGEOM (version 2014)      ****
+****  Constructive Quadric Geometry  ****
+*****************************************
+
+
+
+************  Genealogical tree. 
+
+
+*** BODY   =    1,  KMOTH =    5,  MAT =  1
+KSURF =    2   10
+KFLAG =    1    1
+
+*** BODY   =    2,  KMOTH =    5,  MAT =  2
+KSURF =    3   10
+KFLAG =    1    1
+
+*** BODY   =    3,  KMOTH =    5,  MAT =  3
+KBODY =    1    2
+KSURF =    1    2    3   10
+KFLAG =    1    3    3    1
+
+*** BODY   =    4,  KMOTH =    5,  MAT =  4
+KSURF =    4    5    6    7    8    9   10
+KFLAG =    2    1    1    2    1    2    1
+
+*** MODULE =    5,  KMOTH =    0,  MAT =  0
+KDGHT =    1    2    3    4    5
+KSURF =   10    2    3    1    4    5    6    7    8    9
+KFLAG =    1    4    4    4    4    4    4    4    4    4
+
+
+************  Adequacy of the geometry definition.
+
+The largest number of bodies in a module or
+     bodies limiting a single body is ............    5
+
+The largest number of limiting surfaces for
+     a single body or module is ..................   10
+
+
+The simulation of this geometry will be relatively fast,
+     no further optimization seems to be required.
+
+************  The end.
+ 
+>>>> Quadric geometry initialization finished >>>>
+ 
+No voxels geometry file defined.
+ 
+No. of materials referenced in the geometry:
+ 4
+ 
+>>>> Geometry initialization finished >>>>
+ 
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION PENELOPE v.2019-08-06]
+ 
+MAT#  FILENAME             EABS(e-)  EABS(ph)  EABS(e+)  C1        C2        WCC       WCR       DSMAX
+ 1    Eye_lens.mat         5.000E+04 5.000E+03 1.000E+04 1.000E-01 1.000E-01 5.000E+04 5.000E+03 5.000E-02
+ 2    Retina.mat           5.000E+04 5.000E+03 1.000E+04 1.000E-01 1.000E-01 5.000E+04 5.000E+03 5.000E-02
+ 3    water.mat            5.000E+04 5.000E+03 1.000E+04 1.000E-01 1.000E-01 5.000E+04 5.000E+03 1.000E-01
+ 4    LeadGlass.mat        5.000E+04 5.000E+03 1.000E+04 1.000E-01 1.000E-01 5.000E+04 5.000E+03 2.000E-02
+ 
+Now calling PEINIT...
+ 
+
+ **********************************
+ **   PENELOPE  (version 2018)   **
+ **********************************
+
+ EMIN = 5.0000E+03 eV,  EMAX = 5.0050E+06 eV
+
+
+ **********************
+ **   1st material   **
+ **********************
+
+ Material data file: Eye_lens.mat        
+
+ *** Simulation parameters:
+     Electron absorption energy = 5.0000E+04 eV
+       Photon absorption energy = 5.0000E+03 eV
+     Positron absorption energy = 1.0000E+04 eV
+      C1 = 1.0000E-01,       C2 = 1.0000E-01
+     WCC = 5.0000E+04 eV,   WCR = 5.0000E+03 eV
+
+ PENELOPE (v. 2018)  Material data file ...............
+ Material: EYE LENS (ICRP)  (156)                                        
+ Mass density = 1.10000000E+00 g/cm**3
+ Number of elements in the molecule =  4
+    Element: H  (Z= 1), atoms/molecule = 2.58970000E+01
+    Element: C  (Z= 6), atoms/molecule = 4.24059000E+00
+    Element: N  (Z= 7), atoms/molecule = 1.00000000E+00
+    Element: O  (Z= 8), atoms/molecule = 1.07439000E+01
+ Mean excitation energy = 7.33000000E+01 eV
+ PENELOPE (v. 2018)  End of material data file ........
+
+
+ **********************
+ **   2nd material   **
+ **********************
+
+ Material data file: Retina.mat          
+
+ *** Simulation parameters:
+     Electron absorption energy = 5.0000E+04 eV
+       Photon absorption energy = 5.0000E+03 eV
+     Positron absorption energy = 1.0000E+04 eV
+      C1 = 1.0000E-01,       C2 = 1.0000E-01
+     WCC = 5.0000E+04 eV,   WCR = 5.0000E+03 eV
+
+ PENELOPE (v. 2018)  Material data file ...............
+ Material: TISSUE, SOFT (ICRP)  (262)                                    
+ Mass density = 1.00000000E+00 g/cm**3
+ Number of elements in the molecule = 13
+    Element: H  (Z= 1), atoms/molecule = 6.30465000E-01
+    Element: C  (Z= 6), atoms/molecule = 1.17582000E-01
+    Element: N  (Z= 7), atoms/molecule = 1.08042000E-02
+    Element: O  (Z= 8), atoms/molecule = 2.39596000E-01
+    Element: Na (Z=11), atoms/molecule = 2.98966000E-04
+    Element: Mg (Z=12), atoms/molecule = 3.25332000E-05
+    Element: P  (Z=15), atoms/molecule = 2.61178000E-04
+    Element: S  (Z=16), atoms/molecule = 3.77544000E-04
+    Element: Cl (Z=17), atoms/molecule = 2.29895000E-04
+    Element: K  (Z=19), atoms/molecule = 3.09581000E-04
+    Element: Ca (Z=20), atoms/molecule = 3.49043000E-05
+    Element: Fe (Z=26), atoms/molecule = 5.44564000E-06
+    Element: Zn (Z=30), atoms/molecule = 2.79097000E-06
+ Mean excitation energy = 7.23000000E+01 eV
+ PENELOPE (v. 2018)  End of material data file ........
+
+
+ **********************
+ **   3rd material   **
+ **********************
+
+ Material data file: water.mat           
+
+ *** Simulation parameters:
+     Electron absorption energy = 5.0000E+04 eV
+       Photon absorption energy = 5.0000E+03 eV
+     Positron absorption energy = 1.0000E+04 eV
+      C1 = 1.0000E-01,       C2 = 1.0000E-01
+     WCC = 5.0000E+04 eV,   WCR = 5.0000E+03 eV
+
+ PENELOPE (v. 2018)  Material data file ...............
+ Material: WATER, LIQUID  --ICRU90  (278)                                
+ Mass density = 9.98210000E-01 g/cm**3
+ Number of elements in the molecule =  2
+    Element: H  (Z= 1), atoms/molecule = 2.00000000E+00
+    Element: O  (Z= 8), atoms/molecule = 1.00000000E+00
+ Mean excitation energy = 7.80000000E+01 eV
+ PENELOPE (v. 2018)  End of material data file ........
+
+
+ **********************
+ **   4th material   **
+ **********************
+
+ Material data file: LeadGlass.mat       
+
+ *** Simulation parameters:
+     Electron absorption energy = 5.0000E+04 eV
+       Photon absorption energy = 5.0000E+03 eV
+     Positron absorption energy = 1.0000E+04 eV
+      C1 = 1.0000E-01,       C2 = 1.0000E-01
+     WCC = 5.0000E+04 eV,   WCR = 5.0000E+03 eV
+
+ PENELOPE (v. 2018)  Material data file ...............
+ Material: GLASS, LEAD  (170)                                            
+ Mass density = 6.22000000E+00 g/cm**3
+ Number of elements in the molecule =  5
+    Element: O  (Z= 8), atoms/molecule = 5.92957000E-01
+    Element: Si (Z=14), atoms/molecule = 1.74593000E-01
+    Element: Ti (Z=22), atoms/molecule = 1.02481000E-02
+    Element: As (Z=33), atoms/molecule = 2.14558000E-03
+    Element: Pb (Z=82), atoms/molecule = 2.20057000E-01
+ Mean excitation energy = 5.26400000E+02 eV
+ PENELOPE (v. 2018)  End of material data file ........
+ 
+CPU time used to init PENELOPE (s):
+      3.34
+ 
+>>>> PENELOPE initialization finished >>>>
+ 
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION TALLY VOXEL DOSE v.2014-12-27]
+>>>> Tally Voxel Dose Distribution is OFF >>>>
+ 
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION TALLY SPATIAL DOSE DISTRIB v.2009-06-15]
+xmin,xmax,nx:
+ -1.00000E+00  3.00000E+00 80
+ymin,ymax,ny:
+ -1.25000E+00  1.25000E+00 50
+zmin,zmax,nz:
+ -1.25000E+00  1.25000E+00 50
+Total number of megabins:
+  2.00000E-01
+Print coordinates:
+ yes
+Relative uncertainty (%) requested:
+  0.00000E+00
+Memory used to allocate arrays (MB):
+  8.00000E+00
+>>>> SDD tally initialization finished >>>>
+  
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION TALLY CYLINDRICAL DOSE DISTRIB v.2009-06-15]
+Memory used by static arrays (MB):
+  4.00000E+00
+>>>> Tally Cylindrical Dose Distrib is OFF >>>>
+  
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION TALLY SPHERICAL DOSE DISTRIB v.2009-06-15]
+Memory used by static arrays (MB):
+  1.28000E+00
+>>>> Tally Spherical Dose Distrib is OFF >>>>
+  
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION TALLY ENERGY DEPOSITION v.2012-06-01]
+Memory used by static arrays (MB):
+  2.40000E-04
+Detection material set to:
+ 1
+Relative uncertainty (%) requested:
+  0.00000E+00
+>>>> EDP tally initialization finished >>>>
+  
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION TALLY PULSE HEIGHT SPECTRUM v.2012-06-01]
+Memory used by static arrays (MB):
+  5.12000E-01
+>>>> Tally Pulse Height Spectrum is OFF >>>>
+  
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION TALLY PIXELATED IMAGING DETECTOR v.2016-07-04]
+>>>> Tally Pixelated Imaging Detector is OFF >>>>
+  
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION TALLY FLUENCE TRACK LENGTH v.2012-06-01]
+Memory used by static arrays (MB):
+  3.58400E+00
+Detection material set to:
+ 1
+Spectrum limits [Emin,Emax] (eV) and no. bins:
+  1.00000E+02  1.00000E+07 80 log scale
+Relative uncertainty (%) requested:
+  0.00000E+00
+>>>> FTL tally initialization finished >>>>
+  
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION TALLY PHOTON FLUENCE POINT v.2015-05-31]
+Memory used by static arrays (MB):
+  7.68000E-01
+>>>> Tally Photon Fluence Point is OFF >>>>
+  
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION TALLY PHASE SPACE FILE v.2009-06-15]
+>>>> Tally Phase Space File is OFF >>>>
+  
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION TALLY PARTICLE CURRENT SPECTRUM v.2009-06-15]
+Memory used by static arrays (MB):
+  3.84000E+00
+>>>> Tally Particle Current Spectrum is OFF >>>>
+  
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION TALLY PARTICLE TRACK STRUCTURE v.2009-06-15]
+Number of history tracks to display:
+ 100
+>>>> PTS tally initialization finished >>>>
+ 
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION INTERACTION FORCING v.2009-06-15]
+>>>> Interaction Forcing is OFF >>>>
+ 
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION SPLITTING v.2015-05-30]
+>>>> Particle splitting is OFF >>>>
+ 
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+[SECTION RUSSIAN ROULETTE v.2009-06-15]
+>>>> Russian roulette is OFF >>>>
+ 
+ 
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+init: INITIALIZATION ENDED
+Elapsed real time:     3.50 s
+Elapsed CPU time :     3.42 s
+Memory used by penEasy arrays: 2.3E+01 MB
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ 
+ 
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+report: SIMULATION ENDED
+Results have been written to the corresponding DAT files.
+The requested uncertainty has NOT been reached.
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ 
+Last random seeds:
+ 1716453134 278797750
+Elapsed real time (s), excluding init:
+  4.46456E+04
+Elapsed CPU time (s), excluding init:
+  4.05482E+04
+Each report update took (in CPU s):
+  8.28125E+00
+No. of histories simulated:
+  50000000.
+CPU Speed (histories/s):
+  1.23310E+03
+ 
+Program ended on 10 May 2026  12:02:27                                                                               
+ 
+>>>> END OF FILE >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>

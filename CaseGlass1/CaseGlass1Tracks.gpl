@@ -1,0 +1,34 @@
+set terminal pngcairo size 1400,1000
+set output "CaseGlass1Tracks.png"
+
+set datafile commentschars "#"
+
+set title "Particle tracks in the simplified eye phantom"
+set xlabel "x (cm)"
+set ylabel "y (cm)"
+set zlabel "z (cm)"
+
+# Geometry-focused ranges
+set xrange [-0.8:2.8]
+set yrange [-1.5:1.5]
+set zrange [-1.5:1.5]
+
+set view 70,30
+set grid
+unset hidden3d
+set key top right
+set border 4095
+set ticslevel 0
+
+# Better visual proportions
+set size ratio -1
+
+splot \
+"tallyParticleTrackStructure.dat" every 20 using (($1==1)?$4:1/0):(($1==1)?$5:1/0):(($1==1)?$6:1/0) \
+    with lines lw 1.5 lc rgb "red"   title "electrons", \
+"tallyParticleTrackStructure.dat" every 20 using (($1==2)?$4:1/0):(($1==2)?$5:1/0):(($1==2)?$6:1/0) \
+    with lines lw 1.2 lc rgb "green" title "photons", \
+"tallyParticleTrackStructure.dat" every 20 using (($1==3)?$4:1/0):(($1==3)?$5:1/0):(($1==3)?$6:1/0) \
+    with lines lw 1.2 lc rgb "blue"  title "positrons"
+
+set output

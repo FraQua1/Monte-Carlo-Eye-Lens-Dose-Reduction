@@ -1,0 +1,33 @@
+set terminal pngcairo size 1400,900
+set output "Case0plotEnergyDeposition.png"
+
+set datafile commentschars "#"
+
+set title "Case No shield - Energy deposition by region"
+set xlabel "Region"
+set ylabel "Energy deposited (keV / history)"
+
+set grid ytics
+set key off
+set border 3
+
+# Conversion factor: eV -> keV
+f = 1.0e-3
+
+# Bar settings
+set boxwidth 0.55
+set style fill solid 0.85 border rgb "black"
+
+# Correct labels on x axis
+set xrange [0.4:3.6]
+set xtics ("Crystalline lens" 1, "Retina" 2, "Eye" 3)
+
+# Optional: leave some space above the highest bar
+set yrange [0:*]
+
+plot \
+"tallyEnergyDeposition.dat" using 1:($2*f) with boxes lc rgb "purple" title "", \
+"" using 1:($2*f):($3*f) with yerrorbars lc rgb "black" lw 1.5 title "", \
+"" using 1:($2*f + $3*f + 8):(sprintf("%.1f", $2*f)) with labels center font ",11" title ""
+
+set output

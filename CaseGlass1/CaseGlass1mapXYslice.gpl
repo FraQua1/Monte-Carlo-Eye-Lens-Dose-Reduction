@@ -1,0 +1,41 @@
+set terminal pngcairo size 1400,900
+set output "CaseGlass1mapXYslice.png"
+
+set datafile commentschars "#"
+
+set title "Dose map in the x-y plane (slice near z = 0)"
+set xlabel "x (cm)"
+set ylabel "y (cm)"
+
+set xrange [0:2.5]
+set yrange [-1.25:1.25]
+set size ratio -1
+set grid
+unset key
+
+# We select bins with zMiddle close to 0
+# Columns:
+# 1 xBinIndex
+# 2 xLow
+# 3 xMiddle
+# 4 yBinIndex
+# 5 yLow
+# 6 yMiddle
+# 7 zBinIndex
+# 8 zLow
+# 9 zMiddle
+# 10 dose
+# 11 +-2sigma
+
+set view map
+set pm3d at b
+set palette rgb 33,13,10
+set cblabel "Dose (eV/g per history)"
+
+splot "tallySpatialDoseDistrib-3D.dat" using \
+      (($9>-0.02 && $9<0.02)?$3:1/0): \
+      (($9>-0.02 && $9<0.02)?$6:1/0): \
+      (($9>-0.02 && $9<0.02)?$10:1/0) \
+      with pm3d
+
+set output

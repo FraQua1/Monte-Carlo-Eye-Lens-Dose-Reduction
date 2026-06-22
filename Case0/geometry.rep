@@ -1,0 +1,181 @@
+<<<< EYE LENS DOSE REDUCTION WITH PROTECTIVE EYEWEAR >>>>               
+                                                                        
+<<<< CASE 0: No protective lens (reference case) >>>>                   
+                                                                        
+Short description:                                                      
+ The proposed project uses a simplified eye phantom to study the dose   
+    delivered to the crystalline lens under external irradiation. The ey
+    is modelled using simple quadric surfaces, while the lens and retina
+    are defined as separate scoring regions. A protective slab is placed
+    in front of the eye to represent protective eyewear.                
+                                                                        
+    The project compares the absorbed dose in the eye lens with and with
+    protection, and studies the influence of shield thickness, material,
+    and incident radiation energy. Although the model is geometrically  
+    simple, it represents a realistic radiation protection problem.     
+                                                                        
+Comments:                                                               
+    SURFACE (   1)   large sphere: simplified eye phantom               
+    SURFACE (   2)   small sphere: crystalline lens                     
+    SURFACE (   3)   small sphere: retina                               
+                                                                        
+    BODY    (   1)   crystalline lens                                   
+    BODY    (   2)   retina                                             
+    BODY    (   3)   remaining eye phantom                              
+                                                                        
+Authors:                                                                
+    Riccardo Fasano                                                     
+    Francesco Qualizza                                                  
+                                                                        
+Sketch:                                                                 
+                                                                        
+   The beam travels along the positive x direction.                     
+   The source is placed in front of the eye, at negative x.             
+   The anterior side of the eye faces the incoming beam.                
+                                                                        
+   The eye front surface is located at x = 0 cm.                        
+   The eye center is located at x = 1.25 cm.                            
+   The eye radius is 1.25 cm.                                           
+                                                                        
+                                                                        
+Geometry summary:                                                       
+                                                        +x              
+    source           anterior         posterior          ->             
+    *  -->           pole             pole                              
+                       |                 |                              
+                       v                 v                              
+                    .--+-----------------+--.                           
+                   /                         \                          
+                  |     .---.        .---.    |                         
+                  |    | C/L |      | RET |   |                         
+                  |     '---'        '---'    |                         
+                   \                         /                          
+                    '-----------------------'                           
+                       |        |        |                              
+                     x=0    x=1.25   x=2.5                              
+                                                                        
+Suggested dimensions:                                                   
+                                                                        
+   Source position:                                                     
+       x = -100 cm                                                      
+                                                                        
+   Protective slab:                                                     
+       back face fixed at x = -0.30 cm                                  
+       front face variable:                                             
+           x = -0.40 cm  -> thickness = 0.10 cm = 1 mm                  
+           x = -0.50 cm  -> thickness = 0.20 cm = 2 mm                  
+           x = -0.80 cm  -> thickness = 0.50 cm = 5 mm                  
+       lateral limits:                                                  
+           y = +/- 2 cm                                                 
+           z = +/- 2 cm                                                 
+                                                                        
+   Eye phantom:                                                         
+       center at x = 1.25 cm                                            
+       radius = 1.25 cm                                                 
+       material 3                                                       
+                                                                        
+   Crystalline lens:                                                    
+       center at x = 0.40 cm                                            
+       radius = 0.40 cm                                                 
+       material 1                                                       
+                                                                        
+   Posterior retinal scoring volume:                                    
+       center at x = 2.20 cm                                            
+       radius = 0.30 cm                                                 
+       material 2                                                       
+                                                                        
+NOTE PENGEOM:                                                           
+    - La forma ridotta della sfera ha INDICES = (1,1,1,0,-1)            
+      cioe' x^2+y^2+z^2-1 = 0 (sfera unitaria).                         
+    - X-SCALE, Y-SCALE, Z-SCALE = raggio (in cm).                       
+    - X-SHIFT = posizione del centro (in cm) lungo l'asse del fascio.   
+    - SIDE POINTER = -1 significa "lato interno" della superficie.      
+    - Listando un body senza side pointer dentro la definizione di un   
+      altro body, PENGEOM sottrae il primo dal secondo.                 
+                                                                        
+>>>> END OF HEADER >>>>                                                 
+(Tutto il testo qui sopra e' ignorato da PENELOPE; la geometria         
+inizia alla prima riga di zeri.)                                        
+                                                                        
+0000000000000000000000000000000000000000000000000000000000000000
+SURFACE (   1)   Sfera occhio  -  centro x=1.25 cm, R=1.25 cm        
+INDICES=( 1, 1, 1, 0,-1)
+X-SCALE=( 1.250000000000000E+00,   0)       
+Y-SCALE=( 1.250000000000000E+00,   0)       
+Z-SCALE=( 1.250000000000000E+00,   0)       
+X-SHIFT=( 1.250000000000000E+00,   0)       
+0000000000000000000000000000000000000000000000000000000000000000
+SURFACE (   2)   Sfera cristallino  -  centro x=0.40 cm, R=0.40 cm   
+INDICES=( 1, 1, 1, 0,-1)
+X-SCALE=( 4.000000000000000E-01,   0)       
+Y-SCALE=( 4.000000000000000E-01,   0)       
+Z-SCALE=( 4.000000000000000E-01,   0)       
+X-SHIFT=( 4.000000000000000E-01,   0)       
+0000000000000000000000000000000000000000000000000000000000000000
+SURFACE (   3)   Sfera retina  -  centro x=2.20 cm, R=0.30 cm        
+INDICES=( 1, 1, 1, 0,-1)
+X-SCALE=( 3.000000000000000E-01,   0)       
+Y-SCALE=( 3.000000000000000E-01,   0)       
+Z-SCALE=( 3.000000000000000E-01,   0)       
+X-SHIFT=( 2.200000000000000E+00,   0)       
+0000000000000000000000000000000000000000000000000000000000000000
+BODY    (   1)   Cristallino (Eye Lens - 156)                        
+MATERIAL(   1)
+SURFACE (   2), SIDE POINTER=(-1)
+0000000000000000000000000000000000000000000000000000000000000000
+BODY    (   2)   Retina (Soft Tissue - 262)                          
+MATERIAL(   2)
+SURFACE (   3), SIDE POINTER=(-1)
+0000000000000000000000000000000000000000000000000000000000000000
+BODY    (   3)   Resto occhio (Water) = sfera occhio - cristallino - 
+MATERIAL(   3)
+SURFACE (   1), SIDE POINTER=(-1)
+BODY    (   1)
+BODY    (   2)
+0000000000000000000000000000000000000000000000000000000000000000
+END      0000000000000000000000000000000000000000000000000000000
+
+
+
+*****************************************
+****     PENGEOM (version 2014)      ****
+****  Constructive Quadric Geometry  ****
+*****************************************
+
+
+
+************  Genealogical tree. 
+
+
+*** BODY   =    1,  KMOTH =    4,  MAT =  1
+KSURF =    2    4
+KFLAG =    1    1
+
+*** BODY   =    2,  KMOTH =    4,  MAT =  2
+KSURF =    3    4
+KFLAG =    1    1
+
+*** BODY   =    3,  KMOTH =    4,  MAT =  3
+KBODY =    1    2
+KSURF =    1    2    3    4
+KFLAG =    1    3    3    1
+
+*** MODULE =    4,  KMOTH =    0,  MAT =  0
+KDGHT =    1    2    3    4
+KSURF =    4    2    3    1
+KFLAG =    1    4    4    4
+
+
+************  Adequacy of the geometry definition.
+
+The largest number of bodies in a module or
+     bodies limiting a single body is ............    4
+
+The largest number of limiting surfaces for
+     a single body or module is ..................    4
+
+
+The simulation of this geometry will be relatively fast,
+     no further optimization seems to be required.
+
+************  The end.

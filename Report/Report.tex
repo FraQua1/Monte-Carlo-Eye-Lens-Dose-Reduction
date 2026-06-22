@@ -1,0 +1,196 @@
+\documentclass[a4paper,11pt,twocolumn]{article}
+
+% ---------------------------------------------------------
+% PACCHETTI BASE
+% ---------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{csquotes}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{textcomp}
+
+\usepackage{subcaption} 
+\usepackage{graphicx}
+\usepackage{float}         % per [H]
+\usepackage{booktabs}
+\usepackage{indentfirst}
+\usepackage{eurosym}
+\usepackage{xcolor}
+\usepackage{mhchem}
+\usepackage{multirow}
+\usepackage{makecell}
+\renewcommand\theadfont{\bfseries}
+\usepackage{siunitx}
+\sisetup{group-separator={\,}, group-minimum-digits=4}
+
+\usepackage{listings}
+% Definizione dello stile per il codice
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numbers=left,
+    numberstyle=\tiny,
+    frame=single,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{orange},
+    language=Matlab
+}
+
+\setlength{\parindent}{0pt}
+
+% ---------------------------------------------------------
+% MATEMATICA
+% ---------------------------------------------------------
+\usepackage{amsmath,amsfonts,amssymb,mathrsfs,bm,dsfont,mathtools,bigints,cancel}
+\renewcommand{\vec}[1]{\mathbf{#1}}
+\newcommand{\mat}[1]{\bm{\mathsf{#1}}}
+
+% ---------------------------------------------------------
+% STRUTTURA E TITOLI
+% ---------------------------------------------------------
+\usepackage[explicit]{titlesec}
+
+\numberwithin{equation}{section} % Buona pratica per report tecnici
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% Colori personalizzati
+\definecolor{navy}{RGB}{0,0,128}
+\definecolor{teal}{RGB}{0,128,128}
+\definecolor{crimson}{RGB}{220,20,60}
+\definecolor{olive}{RGB}{107,142,35}
+
+% Formattazione sezioni
+\titleformat{\section}
+  {\Large\bfseries\color{navy}}
+  {\thesection}
+  {0.8em}
+  {#1}
+  [{\titlerule[0.8pt]}]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{teal}}
+  {\thesubsection}
+  {0.8em}
+  {#1}
+
+\titleformat{\subsubsection}
+  {\bfseries\color{olive}}
+  {\thesubsubsection}
+  {0.8em}
+  {#1}
+
+% \titlespacing{\section}{0pt}{5pt}{2pt}
+% \titlespacing{\subsection}{0pt}{3pt}{1pt}
+
+% ---------------------------------------------------------
+% COMANDI PERSONALIZZATI
+% ---------------------------------------------------------
+\newcommand{\PRLsep}{\noindent\makebox[\linewidth]{\resizebox{0.45\linewidth}{1pt}{$\bullet$}}}
+\newcommand{\figref}[1]{Figure~\ref{#1}}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\eqrefx}[1]{Equation~(\ref{#1})}
+
+% ---------------------------------------------------------
+% HYPERREF (Configurazione pulita)
+% ---------------------------------------------------------
+\usepackage[
+  pdftex,
+  pdfauthor={Student},
+  pdftitle={Monte Carlo Eye Shielding Study},
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  linktoc=page
+]{hyperref}
+
+% --- IMPOSTAZIONI PAGINA E INTESTAZIONI ---
+\usepackage[a4paper, left=1.0cm, right=1.0cm, top=1.5cm, bottom=1.5cm]{geometry}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small \textsc{Monte Carlo Simulation of Radiation Transport}} 
+\rhead{\small Eye Shielding Study} 
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+% ---------------------------------------------------------
+% DOCUMENT
+% ---------------------------------------------------------
+\begin{document}
+
+\twocolumn[{%
+  \begin{center}
+    \vspace*{-0.5cm}
+    {\huge\bfseries\color{navy} Monte Carlo Eye Shielding Study\par}
+    \vspace{0.3cm}
+    {\large\scshape Influence of Protective Lens Thickness and Material in Radiological Protection\par}
+    \vspace{0.1cm}
+    \PRLsep
+    \vspace{0.1cm}
+    {\large Riccardo Fasano \& Francesco Qualizza}\par
+    \vspace{0.1cm}
+  \end{center}
+  \noindent
+    \begin{minipage}{\textwidth}
+      \vspace{0.5pt}
+      \centering
+      \small\textbf{Abstract} 
+      \centering 
+      \\ This work uses Monte Carlo simulations to study eye shielding under a \SI{5}{MeV} electron beam, mainly used to treat skin cancers and mycosis. A simplified eye model was tested with PMMA, glass and lead glass protective lenses of \SI{1}{mm}, \SI{2}{mm} and \SI{5}{mm}. The absorbed dose in the crystalline lens and retina was compared with the unshielded case, highlighting the role of scattering and secondary particles.
+      \vspace{3pt}
+    \end{minipage}}
+  \vspace{0.4cm}
+]
+
+\section*{Introduction}
+%Radiation exposure of the eye is relevant because the crystalline lens nd retina are sensitive regions.  
+The retina and crystalline lens are among the most radiosensitive tissues in the human body. Protective eyewear can reduce the incoming radiation, but its effectiveness depends on the material, thickness and particle interactions inside the shield. In this project, Monte Carlo simulations were used to compare an unshielded eye geometry with protective lenses made of PMMA, glass and lead glass. The analysis focuses on the relative dose variation in the crystalline lens and retina.
+
+\section*{Methodology}
+The simulations were performed with the PENELOPE/penEasy Monte Carlo code using a simplified eye geometry divided into crystalline lens, retina and remaining eye volume. In the shielded cases, a protective layer was placed in front of the eye.
+The source was a 5 MeV monoenergetic electron pencil beam with a polar half-aperture of 1.62°, located 100 cm in front of the eye phantom and we simulated 50$\cdot$10$^6$ histories. Ten configurations were analysed: one unshielded reference case and nine shielded cases obtained by combining PMMA, glass and lead glass with thicknesses of 1 mm, 2 mm and 5 mm. The same source and scoring setup were used for all cases to ensure a consistent comparison. The main scored quantities were deposited energy per material, spatial dose distribution and particle tracks. These tallies were used to evaluate dose variations and to qualitatively analyse particle transport inside the geometry.
+
+
+\section*{Results}
+
+The results show that PMMA and glass lenses do not provide effective protection for the crystalline lens: all cases involving these materials increase the absorbed dose in the lens by 3--18\% relative to the unshielded reference, due to the build-up effect generated by secondary electron and bremsstrahlung production in the low-Z shield. Lead glass is the only material that effectively reduces the dose to the crystalline lens, with a 52.7 \% reduction at 2 mm and a 99.4 \% reduction at 5 mm. At 1 mm, lead glass still produces a slight build-up (+9.2 \%), indicating the existence of a critical thickness between 1 mm and 2 mm below which the secondary particle production dominates over primary attenuation.
+The retina, located at the posterior pole of the eye, benefits from shielding regardless of material: all nine cases show a reduction in retinal dose ranging from 12.7 \% (PMMA 1 mm) to 99.6 \% (lead glass 5 mm). This is consistent with the deeper position of the retina, which is reached only by electrons that have already traversed the full eye volume.
+
+
+\begin{table}[H]
+\centering
+\caption{Dose change vs. unshielded case.}
+\begin{tabular}{lcc}
+\toprule
+Shield case &  Eye Lens dose change & Retina dose change \\
+\midrule
+\multicolumn{3}{l}{\textit{PMMA}} \\
+\quad 1\,mm & $+3.01  \pm 0.31$\,\% & $-12.71 \pm 0.47$\,\% \\
+\quad 2\,mm & $+6.23  \pm 0.31$\,\% & $-27.73 \pm 0.41$\,\% \\
+\quad 5\,mm & $+16.86 \pm 0.34$\,\% & $-74.25 \pm 0.20$\,\% \\
+\midrule
+\multicolumn{3}{l}{\textit{Glass}} \\
+\quad 1\,mm & $+8.29  \pm 0.32$\,\% & $-22.46 \pm 0.41$\,\% \\
+\quad 2\,mm & $+17.84 \pm 0.34$\,\% & $-53.35 \pm 0.26$\,\% \\
+\quad 5\,mm & $+17.30 \pm 0.34$\,\% & $-98.76 \pm 0.03$\,\% \\
+\midrule
+\multicolumn{3}{l}{\textit{Lead glass}} \\
+\quad 1\,mm & $+9.22  \pm 0.32$\,\% & $-80.43 \pm 0.17$\,\% \\
+\quad 2\,mm & $-52.70 \pm 0.18$\,\% & $-98.93 \pm 0.03$\,\% \\
+\quad 5\,mm & $-99.42 \pm 0.01$\,\% & $-99.60 \pm 0.02$\,\% \\
+\bottomrule
+\end{tabular}
+\label{tab:dose_reduction}
+\end{table}
+
+\section*{Conclusions}
+The unshielded configuration gave absorbed doses of 22.35 keV/history in the crystalline lens and 5.32 keV/history in the retina. PMMA and standard glass did not protect the crystalline lens, since they increased its dose by 3--18\% due to secondary-particle build-up. Lead glass was effective only above a critical thickness between 1 and 2 mm, reducing the lens dose by 52.7\% at 2 mm and 99.4\% at 5 mm. The retina was protected in all shielded cases, with reductions from 12.7\% to about 99\%. Overall, lead-doped shielding is required for effective crystalline-lens protection under MeV electron irradiation.
+
+
+\end{document}

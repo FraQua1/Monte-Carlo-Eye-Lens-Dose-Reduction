@@ -1,0 +1,4 @@
+python plot_dose_slice_copy.py tallySpatialDoseDistrib-3D.dat --title "" --vmax 150 
+
+
+da terminal

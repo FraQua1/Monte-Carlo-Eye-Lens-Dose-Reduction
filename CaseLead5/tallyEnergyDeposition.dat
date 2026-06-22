@@ -1,0 +1,26 @@
+#>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+# [SECTION REPORT ENERGY DEPOSITION]
+# Units are eV per history
+#
+# Material : Energy (eV/hist) : +-2sigma
+   1  1.28820E+02  2.5E+00
+   2  2.12383E+01  9.7E-01
+   3  2.18694E+03  1.2E+01
+   4  2.45546E+06  6.0E+02
+ 
+# Performance report
+#   Random seeds:
+#   1716453134
+#    278797750
+#   No. of histories simulated [N]:
+#            50000000.
+#   CPU time [t] (s):
+#    4.05482E+04
+#   Speed (histories/s):
+#    1.23310E+03
+#   Uncertainty of energy deposition in detector material, in % [uncert]:
+#    1.97625E+00
+#   Intrinsic efficiency [N*uncert^2]^-1:
+#    5.12088E-09
+#   Absolute efficiency [t*uncert^2]^-1:
+#    6.31456E-06
